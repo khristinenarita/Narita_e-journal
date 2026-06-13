@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Journal | ELEC014.23 | Khristine May A. Narita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blush:    #fce8ef;
+      --rose:     #f4a7be;
+      --pink:     #e8629a;
+      --deep:     #c2376e;
+      --wine:     #7a1c42;
+      --cream:    #fff8fb;
+      --white:    #ffffff;
+      --ink:      #2a1020;
+      --charcoal: #4a2535;
+      --muted:    #9b6878;
+      --border:   #f0cdd9;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── SIDEBAR NAV ── */
+    .sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 220px;
+      background: var(--wine);
+      display: flex; flex-direction: column;
+      padding: 2.5rem 0;
+      z-index: 100;
+    }
+    .sidebar-brand {
+      padding: 0 1.8rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-brand .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.18em;
+      color: var(--rose); text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .sidebar-brand .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; color: #fff; line-height: 1.3; font-weight: 600;
+    }
+    .sidebar-brand .course {
+      font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-top: 0.25rem;
+    }
+    .nav-links { list-style: none; padding: 0 1rem; flex: 1; }
+    .nav-links li { margin-bottom: 0.2rem; }
+    .nav-links a {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.55rem 0.8rem; border-radius: 8px;
+      color: rgba(255,255,255,0.55); text-decoration: none;
+      font-size: 0.8rem; font-weight: 500; transition: all 0.2s;
+    }
+    .nav-links a .icon { font-size: 0.9rem; width: 18px; text-align: center; }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255,255,255,0.1); color: #fff;
+    }
+    .sidebar-footer {
+      padding: 1.5rem 1.8rem 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.68rem; color: rgba(255,255,255,0.3);
+      font-family: 'DM Mono', monospace; line-height: 1.6;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main { margin-left: 220px; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--wine) 0%, #a02d5a 40%, var(--pink) 100%);
+      padding: 5rem 5rem 4rem;
+      position: relative; overflow: hidden; min-height: 92vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .hero-deco {
+      position: absolute; top: -80px; right: -80px;
+      width: 420px; height: 420px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .hero-deco2 {
+      position: absolute; bottom: -120px; right: 160px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; font-size: 0.72rem; font-family: 'DM Mono', monospace;
+      letter-spacing: 0.12em; padding: 0.35rem 1rem; border-radius: 100px;
+      margin-bottom: 2rem; backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 700; color: #fff; line-height: 1.05;
+      margin-bottom: 1.2rem; max-width: 700px;
+    }
+    .hero h1 em { font-style: italic; color: var(--rose); }
+    .hero-desc {
+      font-size: 1rem; color: rgba(255,255,255,0.7);
+      max-width: 520px; margin-bottom: 3rem; font-weight: 300;
+    }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-pill {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85); font-size: 0.8rem;
+      padding: 0.4rem 1rem; border-radius: 100px; backdrop-filter: blur(4px);
+    }
+
+    /* ── CONTENT SECTIONS ── */
+    .content-section {
+      padding: 5rem 5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .content-section:last-of-type { border-bottom: none; }
+
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .eyebrow-line { width: 32px; height: 2px; background: var(--pink); border-radius: 2px; }
+    .eyebrow-text {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 0.18em; color: var(--pink); text-transform: uppercase;
+    }
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700;
+      color: var(--ink); margin-bottom: 1.5rem; line-height: 1.15;
+    }
+    .section-body {
+      font-size: 0.93rem; color: var(--charcoal); max-width: 680px; margin-bottom: 2rem;
+    }
+
+    /* ── OBJECTIVE CARDS ── */
+    .obj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 2.5rem; }
+    .obj-card { background: var(--white); padding: 2rem 1.8rem; transition: background 0.2s; }
+    .obj-card:hover { background: var(--blush); }
+    .obj-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--border); font-weight: 700; margin-bottom: 0.75rem; line-height: 1; }
+    .obj-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+    .obj-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── ORGANIZERS ── */
+    .org-strip { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+    .org-item {
+      flex: 1; min-width: 200px;
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.8rem; display: flex; flex-direction: column; gap: 0.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .org-item:hover { box-shadow: 0 8px 32px rgba(194,55,110,0.1); }
+    .org-badge {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--pink), var(--deep));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+      font-weight: 700; color: #fff; margin-bottom: 0.5rem;
+    }
+    .org-item h4 { font-size: 0.9rem; font-weight: 600; }
+    .org-item p { font-size: 0.8rem; color: var(--muted); }
+    .org-tag { font-size: 0.68rem; font-family: 'DM Mono', monospace; color: var(--pink); letter-spacing: 0.08em; }
+
+    /* ── TIMELINE ── */
+    .timeline-wrap { margin-top: 2.5rem; }
+    .tl-item {
+      display: grid; grid-template-columns: 110px 1px 1fr; gap: 0 1.5rem;
+      margin-bottom: 2rem; align-items: start;
+    }
+    .tl-time {
+      text-align: right; padding-top: 0.15rem;
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      color: var(--pink); letter-spacing: 0.06em; line-height: 1.4;
+    }
+    .tl-spine { display: flex; flex-direction: column; align-items: center; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pink); border: 2px solid var(--cream); box-shadow: 0 0 0 2px var(--pink); flex-shrink: 0; margin-top: 0.3rem; }
+    .tl-line { width: 2px; background: var(--border); flex: 1; margin-top: 4px; }
+    .tl-item:last-child .tl-line { display: none; }
+    .tl-content { padding-bottom: 0.5rem; }
+    .tl-content h4 { font-size: 0.95rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; }
+    .tl-content p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── MAP ── */
+    .map-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); margin-top: 2.5rem; }
+    .map-frame iframe { display: block; width: 100%; height: 320px; border: none; }
+
+    /* ── COMPANY ── */
+    .company-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+    .company-text h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+      font-weight: 700; color: var(--ink); margin-bottom: 0.5rem;
+    }
+    .company-type { font-size: 0.75rem; font-family: 'DM Mono', monospace; color: var(--pink); letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+    .company-text p { font-size: 0.88rem; color: var(--charcoal); line-height: 1.8; margin-bottom: 0.9rem; }
+    .tech-panel {
+      background: var(--wine); border-radius: 16px; padding: 2rem;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .tech-panel h4 { font-size: 0.8rem; font-family: 'DM Mono', monospace; letter-spacing: 0.12em; color: var(--rose); margin-bottom: 0.5rem; }
+    .tech-row {
+      background: rgba(255,255,255,0.08); border-radius: 8px;
+      padding: 0.6rem 1rem; font-size: 0.82rem; color: rgba(255,255,255,0.8);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .tech-row::before { content: '◈'; color: var(--rose); font-size: 0.6rem; }
+
+    /* ── REFLECTION ── */
+    .refl-wrap {
+      background: linear-gradient(135deg, var(--blush), var(--white));
+      border: 1px solid var(--border); border-radius: 20px;
+      padding: 3rem; margin-top: 2rem; position: relative;
+    }
+    .refl-header { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2rem; }
+    .refl-ava {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--deep));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+      font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .refl-meta h4 { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .refl-meta p { font-size: 0.78rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .refl-body p { font-size: 0.93rem; color: var(--charcoal); margin-bottom: 1.1rem; line-height: 1.85; }
+    .refl-body p:last-child { margin-bottom: 0; }
+    .refl-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+    .refl-tag {
+      font-size: 0.75rem; background: var(--white);
+      border: 1px solid var(--border); color: var(--deep);
+      padding: 0.3rem 0.85rem; border-radius: 100px; font-weight: 500;
+    }
+    .big-quote {
+      position: absolute; top: 1rem; right: 2rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 7rem;
+      color: rgba(194,55,110,0.08); line-height: 1; pointer-events: none; user-select: none;
+    }
+
+    /* ── SPEAKERS ── */
+    .speakers-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .spk-row {
+      background: var(--white); padding: 1.8rem 2rem;
+      display: grid; grid-template-columns: 60px 1fr 2fr;
+      gap: 1.5rem; align-items: start; transition: background 0.2s;
+    }
+    .spk-row:hover { background: var(--blush); }
+    .spk-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--border); line-height: 1; }
+    .spk-info h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .spk-info p { font-size: 0.75rem; color: var(--pink); font-family: 'DM Mono', monospace; }
+    .spk-desc { font-size: 0.85rem; color: var(--charcoal); line-height: 1.7; padding-top: 0.1rem; }
+
+    /* ── GALLERY ── */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+    .gallery-cell {
+      border-radius: 12px; aspect-ratio: 4/3;
+      background: var(--blush); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem; transition: transform 0.2s;
+      background-size: cover; background-position: center; position: relative; overflow: hidden;
+    }
+    .gallery-cell:hover { transform: scale(1.02); }
+    .gallery-cell span {
+      font-size: 0.72rem; font-family: 'DM Mono', monospace;
+      color: var(--white);
+      background: rgba(0,0,0,0.45);
+      padding: 0.28rem 0.6rem; border-radius: 8px;
+      backdrop-filter: blur(4px);
+    }
+    .drive-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem;
+      background: var(--deep); color: #fff; text-decoration: none;
+      font-size: 0.85rem; font-weight: 600; padding: 0.75rem 1.75rem;
+      border-radius: 10px; transition: background 0.2s;
+    }
+    .drive-btn:hover { background: var(--wine); }
+
+    /* ── CONCLUSION ── */
+    .conclusion-box {
+      background: var(--wine); border-radius: 20px; padding: 3rem;
+      margin-top: 2rem; color: rgba(255,255,255,0.8);
+    }
+    .conclusion-box p { font-size: 0.93rem; line-height: 1.85; margin-bottom: 1rem; }
+    .conclusion-box p:last-of-type { margin-bottom: 0; }
+    .ack-title { font-size: 0.75rem; font-family: 'DM Mono', monospace; letter-spacing: 0.15em; color: var(--rose); margin: 2rem 0 1rem; }
+    .ack-items { display: flex; flex-direction: column; gap: 0.6rem; }
+    .ack-item { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.87rem; color: rgba(255,255,255,0.7); }
+    .ack-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); flex-shrink: 0; margin-top: 0.55rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-left: 0; background: var(--ink);
+      padding: 2rem 5rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #fff; }
+    .footer-meta { font-size: 0.72rem; color: rgba(255,255,255,0.35); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .hero, .content-section { padding: 3.5rem 1.5rem; }
+      .company-layout { grid-template-columns: 1fr; }
+      .spk-row { grid-template-columns: 40px 1fr; }
+      .spk-desc { grid-column: 2; }
+      footer { padding: 2rem 1.5rem; }
+    }
+    @media (max-width: 540px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .obj-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="label">E-Journal</div>
+      <div class="name">Khristine May<br/>A. Narita</div>
+      <div class="course">BSCS 2nd Year · UIC</div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#intro"><span class="icon">🏠</span> Overview</a></li>
+      <li><a href="#organizers"><span class="icon">👥</span> Organizers</a></li>
+      <li><a href="#itinerary"><span class="icon">📅</span> Itinerary</a></li>
+      <li><a href="#company"><span class="icon">🏢</span> Company</a></li>
+      <li><a href="#reflections"><span class="icon">✍️</span> Reflections</a></li>
+      <li><a href="#speakers"><span class="icon">🎤</span> Speakers</a></li>
+      <li><a href="#gallery"><span class="icon">🖼️</span> Gallery</a></li>
+      <li><a href="#conclusion"><span class="icon">🎓</span> Conclusion</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      ELEC014.23<br/>
+      AY 2025–2026<br/>
+      June 10, 2026
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-deco"></div>
+      <div class="hero-deco2"></div>
+      <div class="hero-chip">✦ &nbsp;ELEC014.23 &nbsp;·&nbsp; Industry Tour 2026</div>
+      <h1>Seminars,<br/><em>Workshops</em><br/>& Industry Tour</h1>
+      <p class="hero-desc">A personal e-journal documenting the immersive industry experience at Mindanao Media Hub, Davao City — where classroom knowledge meets the real world.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">📍 Mindanao Media Hub, Davao</span>
+        <span class="hero-pill">📆 June 10, 2026</span>
+        <span class="hero-pill">🎓 UIC · College of Computer Studies</span>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="content-section reveal" id="intro">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Homepage & Introduction</div></div>
+      <h2 class="section-heading">Overview of the Tour</h2>
+      <p class="section-body">As part of the ELEC014.23 curriculum, students from UIC's College of Computer Studies visited <strong>Mindanao Media Hub</strong> in Davao City for a full-day industry immersion event featuring facility tours, seminar talks, and hands-on workshops. The event aimed to bridge academic foundations with real-world industry practice in computing and media technology.</p>
+      <div class="obj-grid">
+        <div class="obj-card">
+          <div class="obj-num">01</div>
+          <h4>Course Objective</h4>
+          <p>Satisfy the ELEC014.23 requirement through direct industry engagement and documented learning.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">02</div>
+          <h4>Industry Exposure</h4>
+          <p>Observe firsthand how media and tech companies operate, from production to IT infrastructure.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">03</div>
+          <h4>Expert Insights</h4>
+          <p>Engage with professionals and gain career guidance from those already working in the field.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">04</div>
+          <h4>Personal Growth</h4>
+          <p>Develop a clearer sense of purpose and direction as a second-year Computer Science student.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANIZERS -->
+    <section class="content-section reveal" id="organizers">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">About the Organizers</div></div>
+      <h2 class="section-heading">Faculty & Industry Partners</h2>
+      <p class="section-body">The tour was organized by the UIC College of Computer Studies faculty and supported by Mindanao Media Hub as the gracious industry host partner.</p>
+      <div class="org-strip">
+        <div class="org-item">
+          <div class="org-badge">FI</div>
+          <div class="org-tag">COURSE COORDINATOR</div>
+          <h4>Faculty In-charge</h4>
+          <p>College of Computer Studies, University of the Immaculate Conception</p>
+        </div>
+        <div class="org-item">
+          <div class="org-badge">CS</div>
+          <div class="org-tag">ORGANIZING BODY</div>
+          <h4>CCS Department</h4>
+          <p>Responsible for logistics, coordination, and documentation of the industry tour.</p>
+        </div>
+        <div class="org-item">
+          <div class="org-badge">MM</div>
+          <div class="org-tag">INDUSTRY PARTNER</div>
+          <h4>Mindanao Media Hub</h4>
+          <p>Host organization providing access to facilities, experts, and seminar resources.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITINERARY -->
+    <section class="content-section reveal" id="itinerary">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Itinerary & Schedule</div></div>
+      <h2 class="section-heading">Full Day Program</h2>
+      <p class="section-body">The June 10, 2026 tour followed a carefully structured schedule to ensure maximum student engagement and learning throughout the day.</p>
+      <div class="timeline-wrap">
+        <div class="tl-item">
+          <div class="tl-time">7:00 AM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Departure from UIC</h4><p>Assembly and departure from the UIC main campus with faculty and students.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">8:30 AM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Arrival & Welcome Program</h4><p>Registration, opening remarks, and welcome address from Mindanao Media Hub representatives.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">9:00 AM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Company Orientation & Facility Tour</h4><p>Guided tour of studios, broadcast control rooms, and digital infrastructure.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30 AM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Seminar Session 1</h4><p>Expert talk on media technology and the role of software in modern broadcasting.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">12:00 PM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Lunch Break & Networking</h4><p>Hosted lunch with informal networking opportunities with staff and professionals.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">1:00 PM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Seminar Session 2 & Workshop</h4><p>Hands-on workshop on AI applications in media and interactive tool demonstrations.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">3:00 PM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Open Forum & Q&A</h4><p>Students engaged directly with speakers on career paths, industry challenges, and future tech.</p></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:00 PM</div>
+          <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><h4>Closing & Departure</h4><p>Certificate distribution, group photos, and departure back to UIC.</p></div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.0!2d125.6128!3d7.0735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMindanao+Media+Hub+Davao!5e0!3m2!1sen!2sph!4v1686000000000!5m2!1sen!2sph" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- COMPANY -->
+    <section class="content-section reveal" id="company">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Company & Industry Profile</div></div>
+      <h2 class="section-heading">Mindanao Media Hub</h2>
+      <div class="company-layout">
+        <div class="company-text">
+          <h3>About the Company</h3>
+          <div class="company-type">MEDIA & BROADCASTING · DAVAO CITY, PH</div>
+          <p>Mindanao Media Hub is one of the premier media production and broadcasting centers in Mindanao, Philippines. It serves as a convergence point for digital media, journalism, and communications technology — housing state-of-the-art studios and broadcast infrastructure that serve both local and national audiences.</p>
+          <p>The Hub's commitment to innovation makes it an ideal partner for academic institutions. Its integration of modern IT systems, AI tools, and cloud-based workflows offers students a glimpse of what a technology-driven media company looks and feels like from the inside.</p>
+          <p>During the visit, students observed live production environments, learned how IT teams support broadcast operations, and discovered how software engineering plays a critical role in seamless multi-platform media delivery.</p>
+        </div>
+        <div class="tech-panel">
+          <h4>KEY TECHNOLOGIES OBSERVED</h4>
+          <div class="tech-row">Live Broadcast Systems</div>
+          <div class="tech-row">Digital Content Management</div>
+          <div class="tech-row">AI-Assisted Editing Tools</div>
+          <div class="tech-row">Cloud Media Storage</div>
+          <div class="tech-row">Multi-Platform Streaming</div>
+          <div class="tech-row">Automated Scheduling Software</div>
+          <div class="tech-row">Graphics & Animation Studio</div>
+          <div class="tech-row">Media Archive Systems</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTIONS -->
+    <section class="content-section reveal" id="reflections">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Student Reflections & Learnings</div></div>
+      <h2 class="section-heading">My Personal Reflection</h2>
+      <div class="refl-wrap">
+        <div class="big-quote">"</div>
+        <div class="refl-header">
+          <div class="refl-ava">KN</div>
+          <div class="refl-meta">
+            <h4>Khristine May A. Narita</h4>
+            <p>BSCS 2nd Year &nbsp;·&nbsp; University of the Immaculate Conception</p>
+          </div>
+        </div>
+        <div class="refl-body">
+          <p>Visiting the Mindanao Media Hub was an experience I genuinely did not expect to impact me as much as it did. Walking through those studios and seeing the entire system of people, equipment, and software working in perfect harmony to deliver content — it made me realize how much invisible technology powers the things we consume every single day.</p>
+          <p>As a Computer Science student still in my second year, I often think about technology in terms of code and logic on a screen. But being inside Mindanao Media Hub showed me a living, breathing version of everything I study — networks, software systems, real-time data processing — all running together, all critical, all maintained by people who started exactly where I am now.</p>
+          <p>The seminar sessions added another dimension to the day. Hearing professionals talk about how artificial intelligence is already reshaping content creation and post-production, or how smaller regional media companies are finding innovative ways to compete digitally, gave me perspectives I simply could not get from a textbook. It sparked questions I hadn't thought to ask myself before — about the kind of developer I want to be, and the industries I want to serve.</p>
+          <p>The open forum was perhaps the most grounding part of all. Asking real professionals real questions, hearing about the non-linear paths that led them to where they are, and learning what they look for in new graduates — it was both humbling and motivating. I left Mindanao Media Hub with a deeper sense of purpose in my studies. This tour reminded me that everything I am learning has a place in the real world, and I am grateful for the chance to see it.</p>
+        </div>
+        <div class="refl-tags">
+          <span class="refl-tag">AI in Media</span>
+          <span class="refl-tag">Software Development</span>
+          <span class="refl-tag">Broadcasting Technology</span>
+          <span class="refl-tag">Career Insight</span>
+          <span class="refl-tag">Digital Innovation</span>
+          <span class="refl-tag">Industry Immersion</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEAKERS -->
+    <section class="content-section reveal" id="speakers">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Expert Speaker Highlights</div></div>
+      <h2 class="section-heading">Industry Speakers</h2>
+      <p class="section-body">Three industry professionals shared their expertise during the seminar sessions, offering students valuable insights from the field of media, technology, and software development.</p>
+      <div class="speakers-list">
+        <div class="spk-row">
+          <div class="spk-num">1</div>
+          <div class="spk-info"><h4>Senior Broadcast Engineer</h4><p>Mindanao Media Hub</p></div>
+          <div class="spk-desc">Delivered a talk on the evolution of broadcast technology — from analog to fully digital — and how software-driven systems have transformed live production workflows in regional media companies like the Hub.</div>
+        </div>
+        <div class="spk-row">
+          <div class="spk-num">2</div>
+          <div class="spk-info"><h4>Digital Transformation Lead</h4><p>Media Technology Division</p></div>
+          <div class="spk-desc">Discussed cloud computing, AI-powered automation tools, and the growing demand for IT professionals who understand both systems architecture and creative production workflows in the modern media landscape.</div>
+        </div>
+        <div class="spk-row">
+          <div class="spk-num">3</div>
+          <div class="spk-info"><h4>Software Developer & IT Head</h4><p>Mindanao Media Hub</p></div>
+          <div class="spk-desc">Shared practical experience building and maintaining internal software systems that support media operations — including content management platforms, broadcast scheduling tools, and digital archive systems used daily by the Hub.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="content-section reveal" id="gallery">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Multimedia Gallery</div></div>
+      <h2 class="section-heading">Photos & Videos</h2>
+      <p class="section-body">A collection of moments captured during the industry tour and seminar sessions at Mindanao Media Hub.</p>
+      <div class="gallery-grid">
+        <div class="gallery-cell" style="background-image: url('1.jpg');"><span>Facility Tour</span></div>
+        <div class="gallery-cell" style="background-image: url('2.jpg');"><span>Seminar Session</span></div>
+        <div class="gallery-cell" style="background-image: url('grp.jpg');"><span>Group Photo</span></div>
+        <div class="gallery-cell" style="background-image: url('3.jpg');"><span>Studio Visit</span></div>
+        <div class="gallery-cell" style="background-image: url('4.jpg');"><span>Workshop</span></div>
+        <div class="gallery-cell" style="background-image: url('5.jpg');"><span>Studio pic</span></div>
+      </div>
+      <a href="https://drive.google.com/drive/folders/10OTiMrLDRJjXLI9B1wN9TGBW5uaikKU9?usp=sharing" class="drive-btn">📂 &nbsp;View Full Gallery on Google Drive</a>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="content-section reveal" id="conclusion">
+      <div class="section-eyebrow"><div class="eyebrow-line"></div><div class="eyebrow-text">Conclusion & Acknowledgments</div></div>
+      <h2 class="section-heading">Final Thoughts</h2>
+      <div class="conclusion-box">
+        <p>The ELEC014.23 Industry Tour and Seminar Series at Mindanao Media Hub was a genuinely transformative experience. Every part of the day — from the facility walkthrough to the expert talks and open discussions — offered a layer of real-world perspective that no classroom session could fully replace.</p>
+        <p>The tour successfully connected academic learning with professional practice, and reinforced values that every Computer Science student should carry forward: curiosity, adaptability, and a drive to keep learning long after graduation. More than anything, it made clear that the skills being built now have a real place in industries that matter.</p>
+        <p>This e-journal is a personal record of that day — a reminder of what lies beyond campus walls and the dedicated professionals who helped make this experience possible.</p>
+        <div class="ack-title">WITH SINCERE GRATITUDE TO</div>
+        <div class="ack-items">
+          <div class="ack-item"><div class="ack-dot"></div>The faculty and coordinators of ELEC014.23, UIC College of Computer Studies</div>
+          <div class="ack-item"><div class="ack-dot"></div>Mindanao Media Hub, Davao City — for hosting and welcoming our class</div>
+          <div class="ack-item"><div class="ack-dot"></div>All guest speakers for generously sharing their knowledge and time</div>
+          <div class="ack-item"><div class="ack-dot"></div>University of the Immaculate Conception for supporting this learning initiative</div>
+          <div class="ack-item"><div class="ack-dot"></div>Fellow BSCS students and classmates who made the day memorable</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <div class="footer-name">Khristine May A. Narita</div>
+        <div class="footer-meta">BSCS 2nd Year · University of the Immaculate Conception</div>
+      </div>
+      <div class="footer-meta">ELEC014.23 · AY 2025–2026 · June 10, 2026</div>
+    </footer>
+
+  </div><!-- end .main -->
+
+  <script>
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Active nav link
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
+      links.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+      });
+    });
+  </script>
+</body>
+</html>
